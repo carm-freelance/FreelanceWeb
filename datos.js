@@ -87,7 +87,7 @@ const SERVICIOS = [
 const PROYECTOS = [
   {
     "mostrar": true,
-    "estado": "Publicado",
+    "estado": "Abandonado",
     "tipo": "Proyecto propio",
     "nombre": {
       "es": "Horas de más",
@@ -103,7 +103,7 @@ const PROYECTOS = [
   },
   {
     "mostrar": true,
-    "estado": "Publicado",
+    "estado": "Abandonado",
     "tipo": "Proyecto propio",
     "nombre": {
       "es": "A Tiempo",
@@ -119,7 +119,7 @@ const PROYECTOS = [
   },
   {
     "mostrar": true,
-    "estado": "Publicado",
+    "estado": "Abandonado",
     "tipo": "Proyecto propio",
     "nombre": {
       "es": "Calendario del alquiler joven",
