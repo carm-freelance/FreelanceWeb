@@ -24,9 +24,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     navProjects: "Projects", navServices: "Services", navLog: "Logs", navContact: "Contact",
     langBtn: "Language: English",
     kicker: "Valencia · Web development",
-    heroTitle: "I build custom websites and <em>useful tools</em>.",
+    heroTitle: "I code your designs and build <em>landing pages</em>.",
     nowTitle: "Right now", ctaProjects: "See projects", ctaServices: "See services",
-    homeProjectsLead: "The latest things I've made. The rest, including sample websites, are on the projects page.",
+    homeProjectsLead: "Sample websites for businesses, built the way I'd build yours. My own projects are on the projects page.",
     allProjects: "See all projects →",
     homeServicesLead: "If you have a design or an idea and need it working on the web, I'll build it.",
     allServices: "How I work →", toValencia: "Have a business in Valencia? →",
@@ -74,8 +74,8 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     seeProject: "Ver proyecto", fiverrPaused: "Fiverr (ahora no estoy activa)"
   };
   const META = {
-    home: { es: ["Cristina Villarreal · Webs a medida", "Cristina Villarreal, desarrolladora web en Valencia. Webs a medida para negocios y herramientas propias que resuelven problemas concretos."],
-            en: ["Cristina Villarreal · Custom websites", "Cristina Villarreal, web developer in Valencia, Spain. Custom websites for businesses and my own tools that solve specific problems."] },
+    home: { es: ["Cristina Villarreal · Webs a medida", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, desde 25 €."],
+            en: ["Cristina Villarreal · Custom websites", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, from $25."] },
     servicios: { es: ["Servicios · Cristina Villarreal", "Los servicios de desarrollo web que ofrece ahora Cristina Villarreal y cómo trabaja."],
                  en: ["Services · Cristina Villarreal", "The web development services Cristina Villarreal offers right now and how she works."] },
     proyectos: { es: ["Proyectos · Cristina Villarreal", "Proyectos propios y webs de ejemplo de Cristina Villarreal."],
@@ -206,7 +206,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     const a = abrirFuera(el("a", { class: "card", href: p.enlace || "#" }), p.enlace);
     const img = el("div", { class: "card-img" });
     const src = imagenUrl(p.imagen);
-    if (src) img.append(el("img", { src, alt: "", loading: "lazy", width: "960", height: "600" }));
+    if (src) img.append(el("img", { src, alt: (lang === "en" ? "Screenshot of " : "Captura de ") + tx(p.nombre), loading: "lazy", width: "960", height: "600" }));
     else img.append(el("span", { class: "initial", "aria-hidden": "true" }, (tx(p.nombre) || "·").charAt(0)));
     const body = el("div", { class: "card-body" });
     const meta = el("div", { class: "meta" });
