@@ -51,7 +51,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     how2t: "I build it", how2: "I show you how it's going while I work, so you can tell me what to change in time.",
     how3t: "I hand it over", how3: "You get tidy files and a guide to publish it.",
     svcContactTitle: "Sound right?", svcContactLead: "Tell me what you need by email:",
-    kickerProjects: "What I've published",
+    kickerProjects: "What I've made",
     projectsLead: "My own projects, tested with real people, and web concepts: sample websites for businesses that don't exist, made to practise and to show how I work.",
     ownTitle: "My own projects", conceptsTitle: "Web concepts",
     conceptsLead: "Sample websites for made-up businesses. This is how I work when you hire me for one.",
