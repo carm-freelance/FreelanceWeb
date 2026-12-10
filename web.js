@@ -89,6 +89,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   const PALABRAS = {
     "En curso": ["In progress", "live"], "Publicado": ["Live", "ok"], "Terminado": ["Finished", ""],
     "En pausa": ["On hold", "off"], "Abandonado": ["Dropped", "off"],
+    "Descartado tras validar": ["Dropped after validation", ""],
     "Disponible": ["Available", "ok"], "No disponible": ["Not available", "off"],
     "Proyecto propio": ["Own project", ""], "Concepto de web": ["Web concept", ""]
   };
