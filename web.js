@@ -88,6 +88,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   // Estados y tipos: traducción y color del chip.
   const PALABRAS = {
     "En curso": ["In progress", "live"], "Publicado": ["Live", "ok"], "Terminado": ["Finished", ""],
+    "Terminado, sin publicar": ["Finished, not released", ""],
     "En pausa": ["On hold", "off"], "Abandonado": ["Dropped", "off"],
     "Descartado tras validar": ["Dropped after validation", ""],
     "Disponible": ["Available", "ok"], "No disponible": ["Not available", "off"],
