@@ -205,7 +205,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   // ── Tarjetas ──
   function tarjetaProyecto(p) {
     const li = el("li");
-    const a = abrirFuera(el("a", { class: "card", href: p.enlace || "#" }), p.enlace);
+    const a = p.enlace ? abrirFuera(el("a", { class: "card", href: p.enlace }), p.enlace) : el("div", { class: "card" });
     const img = el("div", { class: "card-img" });
     const src = imagenUrl(p.imagen);
     if (src) img.append(el("img", { src, alt: (lang === "en" ? "Screenshot of " : "Captura de ") + tx(p.nombre), loading: "lazy", width: "960", height: "600" }));
