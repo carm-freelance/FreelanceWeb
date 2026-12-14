@@ -142,7 +142,7 @@ const PROYECTOS = [
     "imagen": "assets/proyectos/aura-studio.jpg"
   },
   {
-    "mostrar": false,
+    "mostrar": true,
     "estado": "Terminado, sin publicar",
     "tipo": "Proyecto propio",
     "nombre": {
@@ -150,12 +150,12 @@ const PROYECTOS = [
       "en": ""
     },
     "resumen": {
-      "es": "Mi panel de organización en una sola pantalla: bloques de trabajo y entregas del día, un semáforo de gastos con los movimientos del banco, suscripciones y encargos. Lo uso a diario en el móvil y el ordenador.",
+      "es": "Mi panel de organización en una sola pantalla: bloques de trabajo y entregas del día, un semáforo de gastos con los movimientos del banco, suscripciones y encargos.",
       "en": "My one-screen organisation dashboard: today's work blocks and deadlines, a spending traffic light built from my bank transactions, subscriptions and client jobs. I use it every day on my phone and computer."
     },
     "fecha": "2026",
-    "enlace": "",
-    "imagen": ""
+    "enlace": "https://prueba-panel-ten.vercel.app/",
+    "imagen": "assets/proyectos/panel-hoy.jpg"
   },
   {
     "mostrar": true,
