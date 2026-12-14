@@ -74,12 +74,12 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     seeProject: "Ver proyecto", fiverrPaused: "Fiverr (ahora no estoy activa)"
   };
   const META = {
-    home: { es: ["Cristina Villarreal · Webs a medida", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, desde 25 €."],
-            en: ["Cristina Villarreal · Custom websites", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, from $25."] },
-    servicios: { es: ["Servicios · Cristina Villarreal", "Los servicios de desarrollo web que ofrece ahora Cristina Villarreal y cómo trabaja."],
-                 en: ["Services · Cristina Villarreal", "The web development services Cristina Villarreal offers right now and how she works."] },
-    proyectos: { es: ["Proyectos · Cristina Villarreal", "Proyectos propios y webs de ejemplo de Cristina Villarreal."],
-                 en: ["Projects · Cristina Villarreal", "Cristina Villarreal's own projects and sample websites."] },
+    home: { es: ["De Figma a HTML y landing pages · Cristina Villarreal, Valencia", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, desde 25 €."],
+            en: ["Figma to HTML and landing pages · Cristina Villarreal", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, from $25."] },
+    servicios: { es: ["Servicios: de Figma a HTML y landing pages · Cristina Villarreal", "Paso tu diseño de Figma, XD o PSD a HTML y CSS adaptado al móvil, o te hago una landing page rápida. Precio cerrado, plazos cortos y revisiones incluidas."],
+                 en: ["Services: Figma to HTML and landing pages · Cristina Villarreal", "I turn your Figma, XD or PSD design into mobile-friendly HTML and CSS, or build you a fast landing page. Fixed price, short deadlines and revisions included."] },
+    proyectos: { es: ["Proyectos y webs de ejemplo · Cristina Villarreal", "Webs de ejemplo para una pastelería, una inmobiliaria y un estudio de fotografía, y las herramientas propias que ha hecho Cristina Villarreal, desarrolladora web."],
+                 en: ["Projects and sample websites · Cristina Villarreal", "Sample websites for a bakery, a real estate agency and a photography studio, plus the tools web developer Cristina Villarreal has built."] },
     negocios: { es: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."],
                 en: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."] },
     privacy: { es: ["Privacidad · Cristina Villarreal"], en: ["Privacy · Cristina Villarreal"] },
@@ -310,7 +310,10 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
 
   let inicial = "";
   try { inicial = localStorage.getItem("cv-idioma") || ""; } catch {}
-  if (!inicial) inicial = /^(es|ca|gl|eu)/i.test(navigator.language || "es") ? "es" : "en";
+  // Los buscadores (Google rastrea con el navegador en inglés) ven siempre el idioma del HTML (español),
+  // para que Google no indexe la web traducida al inglés.
+  const esBuscador = /bot|crawl|spider|slurp|lighthouse|inspectiontool/i.test(navigator.userAgent || "");
+  if (!inicial) inicial = esBuscador || /^(es|ca|gl|eu)/i.test(navigator.language || "es") ? "es" : "en";
   aplicarIdioma(inicial, false);
 
   // Carga: primero la hoja (con un límite de 6 s); si falla, la copia.
