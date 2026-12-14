@@ -95,6 +95,22 @@ const SERVICIOS = [
 const PROYECTOS = [
   {
     "mostrar": true,
+    "estado": "Terminado, sin publicar",
+    "tipo": "Proyecto propio",
+    "nombre": {
+      "es": "Panel Hoy",
+      "en": ""
+    },
+    "resumen": {
+      "es": "Mi panel de organización en una sola pantalla: bloques de trabajo y entregas del día, un semáforo de gastos con los movimientos del banco, suscripciones y encargos.",
+      "en": "My one-screen organisation dashboard: today's work blocks and deadlines, a spending traffic light built from my bank transactions, subscriptions and client jobs. I use it every day on my phone and computer."
+    },
+    "fecha": "2026",
+    "enlace": "https://prueba-panel-ten.vercel.app/",
+    "imagen": "assets/proyectos/panel-hoy.png"
+  },
+  {
+    "mostrar": true,
     "estado": "Terminado",
     "tipo": "Concepto de web",
     "nombre": {
@@ -140,22 +156,6 @@ const PROYECTOS = [
     "fecha": "2026",
     "enlace": "https://aura-fotografia.vercel.app/",
     "imagen": "assets/proyectos/aura-studio.jpg"
-  },
-  {
-    "mostrar": true,
-    "estado": "Terminado, sin publicar",
-    "tipo": "Proyecto propio",
-    "nombre": {
-      "es": "Panel Hoy",
-      "en": ""
-    },
-    "resumen": {
-      "es": "Mi panel de organización en una sola pantalla: bloques de trabajo y entregas del día, un semáforo de gastos con los movimientos del banco, suscripciones y encargos.",
-      "en": "My one-screen organisation dashboard: today's work blocks and deadlines, a spending traffic light built from my bank transactions, subscriptions and client jobs. I use it every day on my phone and computer."
-    },
-    "fecha": "2026",
-    "enlace": "https://prueba-panel-ten.vercel.app/",
-    "imagen": "assets/proyectos/panel-hoy.jpg"
   },
   {
     "mostrar": true,
@@ -208,6 +208,15 @@ const PROYECTOS = [
 ];
 
 const BITACORA = [
+  {
+    "mostrar": true,
+    "fecha": "2026-12-14",
+    "texto": {
+      "es": "Publico Panel Hoy.",
+      "en": "\"Panel Hoy\" posted."
+    },
+    "enlace": "https://prueba-panel-ten.vercel.app/"
+  },
   {
     "mostrar": true,
     "fecha": "2026-10-17",
