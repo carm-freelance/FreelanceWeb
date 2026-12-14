@@ -24,9 +24,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     navProjects: "Projects", navServices: "Services", navLog: "Logs", navContact: "Contact",
     langBtn: "Language: English",
     kicker: "Valencia · Web development",
-    heroTitle: "I build custom websites and <em>useful tools</em>.",
+    heroTitle: "I code your designs and build <em>landing pages</em>.",
     nowTitle: "Right now", ctaProjects: "See projects", ctaServices: "See services",
-    homeProjectsLead: "The latest things I've made. The rest, including sample websites, are on the projects page.",
+    homeProjectsLead: "Sample websites for businesses, built the way I'd build yours. My own projects are on the projects page.",
     allProjects: "See all projects →",
     homeServicesLead: "If you have a design or an idea and need it working on the web, I'll build it.",
     allServices: "How I work →", toValencia: "Have a business in Valencia? →",
@@ -51,7 +51,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     how2t: "I build it", how2: "I show you how it's going while I work, so you can tell me what to change in time.",
     how3t: "I hand it over", how3: "You get tidy files and a guide to publish it.",
     svcContactTitle: "Sound right?", svcContactLead: "Tell me what you need by email:",
-    kickerProjects: "What I've published",
+    kickerProjects: "What I've made",
     projectsLead: "My own projects, tested with real people, and web concepts: sample websites for businesses that don't exist, made to practise and to show how I work.",
     ownTitle: "My own projects", conceptsTitle: "Web concepts",
     conceptsLead: "Sample websites for made-up businesses. This is how I work when you hire me for one.",
@@ -74,12 +74,12 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     seeProject: "Ver proyecto", fiverrPaused: "Fiverr (ahora no estoy activa)"
   };
   const META = {
-    home: { es: ["Cristina Villarreal · Webs a medida", "Cristina Villarreal, desarrolladora web en Valencia. Webs a medida para negocios y herramientas propias que resuelven problemas concretos."],
-            en: ["Cristina Villarreal · Custom websites", "Cristina Villarreal, web developer in Valencia, Spain. Custom websites for businesses and my own tools that solve specific problems."] },
-    servicios: { es: ["Servicios · Cristina Villarreal", "Los servicios de desarrollo web que ofrece ahora Cristina Villarreal y cómo trabaja."],
-                 en: ["Services · Cristina Villarreal", "The web development services Cristina Villarreal offers right now and how she works."] },
-    proyectos: { es: ["Proyectos · Cristina Villarreal", "Proyectos propios y webs de ejemplo de Cristina Villarreal."],
-                 en: ["Projects · Cristina Villarreal", "Cristina Villarreal's own projects and sample websites."] },
+    home: { es: ["De Figma a HTML y landing pages · Cristina Villarreal, Valencia", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, desde 25 €."],
+            en: ["Figma to HTML and landing pages · Cristina Villarreal", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, from $25."] },
+    servicios: { es: ["Servicios: de Figma a HTML y landing pages · Cristina Villarreal", "Paso tu diseño de Figma, XD o PSD a HTML y CSS adaptado al móvil, o te hago una landing page rápida. Precio cerrado, plazos cortos y revisiones incluidas."],
+                 en: ["Services: Figma to HTML and landing pages · Cristina Villarreal", "I turn your Figma, XD or PSD design into mobile-friendly HTML and CSS, or build you a fast landing page. Fixed price, short deadlines and revisions included."] },
+    proyectos: { es: ["Proyectos y webs de ejemplo · Cristina Villarreal", "Webs de ejemplo para una pastelería, una inmobiliaria y un estudio de fotografía, y las herramientas propias que ha hecho Cristina Villarreal, desarrolladora web."],
+                 en: ["Projects and sample websites · Cristina Villarreal", "Sample websites for a bakery, a real estate agency and a photography studio, plus the tools web developer Cristina Villarreal has built."] },
     negocios: { es: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."],
                 en: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."] },
     privacy: { es: ["Privacidad · Cristina Villarreal"], en: ["Privacy · Cristina Villarreal"] },
@@ -88,7 +88,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   // Estados y tipos: traducción y color del chip.
   const PALABRAS = {
     "En curso": ["In progress", "live"], "Publicado": ["Live", "ok"], "Terminado": ["Finished", ""],
+    "Terminado, sin publicar": ["Finished, not released", ""],
     "En pausa": ["On hold", "off"], "Abandonado": ["Dropped", "off"],
+    "Descartado tras validar": ["Dropped after validation", ""],
     "Disponible": ["Available", "ok"], "No disponible": ["Not available", "off"],
     "Proyecto propio": ["Own project", ""], "Concepto de web": ["Web concept", ""]
   };
@@ -203,10 +205,10 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   // ── Tarjetas ──
   function tarjetaProyecto(p) {
     const li = el("li");
-    const a = abrirFuera(el("a", { class: "card", href: p.enlace || "#" }), p.enlace);
+    const a = p.enlace ? abrirFuera(el("a", { class: "card", href: p.enlace }), p.enlace) : el("div", { class: "card" });
     const img = el("div", { class: "card-img" });
     const src = imagenUrl(p.imagen);
-    if (src) img.append(el("img", { src, alt: "", loading: "lazy", width: "960", height: "600" }));
+    if (src) img.append(el("img", { src, alt: (lang === "en" ? "Screenshot of " : "Captura de ") + tx(p.nombre), loading: "lazy", width: "960", height: "600" }));
     else img.append(el("span", { class: "initial", "aria-hidden": "true" }, (tx(p.nombre) || "·").charAt(0)));
     const body = el("div", { class: "card-body" });
     const meta = el("div", { class: "meta" });
@@ -308,7 +310,10 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
 
   let inicial = "";
   try { inicial = localStorage.getItem("cv-idioma") || ""; } catch {}
-  if (!inicial) inicial = /^(es|ca|gl|eu)/i.test(navigator.language || "es") ? "es" : "en";
+  // Los buscadores (Google rastrea con el navegador en inglés) ven siempre el idioma del HTML (español),
+  // para que Google no indexe la web traducida al inglés.
+  const esBuscador = /bot|crawl|spider|slurp|lighthouse|inspectiontool/i.test(navigator.userAgent || "");
+  if (!inicial) inicial = esBuscador || /^(es|ca|gl|eu)/i.test(navigator.language || "es") ? "es" : "en";
   aplicarIdioma(inicial, false);
 
   // Carga: primero la hoja (con un límite de 6 s); si falla, la copia.
