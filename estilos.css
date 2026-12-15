@@ -182,6 +182,11 @@ a.card { box-shadow: 0 1px 2px rgba(4, 21, 29, .04); }
 .steps li { counter-increment: paso; display: grid; gap: 6px; align-content: start; padding-block: 18px; border-bottom: 1px solid var(--line); }
 .steps li::before { content: "Paso " counter(paso); font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 :root:lang(en) .steps li::before { content: "Step " counter(paso); }
+/* Intro de la portada: mismas líneas que los pasos, sin numerar y con el título en mono */
+.intro { padding-top: clamp(28px, 5vw, 48px); }
+.intro-list { border-top-color: var(--line); }
+.intro-list li::before, :root:lang(en) .intro-list li::before { content: none; }
+.steps.intro-list b { font-family: var(--mono); font-weight: 500; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .steps b { font-family: var(--display); font-size: 1.2rem; letter-spacing: -.01em; }
 .steps span { color: var(--muted); }
 
