@@ -80,8 +80,8 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
                  en: ["Services: Figma to HTML and landing pages · Cristina Villarreal", "I turn your Figma, XD or PSD design into mobile-friendly HTML and CSS, or build you a fast landing page. Fixed price, short deadlines and revisions included."] },
     proyectos: { es: ["Proyectos y webs de ejemplo · Cristina Villarreal", "Webs de ejemplo para una pastelería, una inmobiliaria y un estudio de fotografía, y las herramientas propias que ha hecho Cristina Villarreal, desarrolladora web."],
                  en: ["Projects and sample websites · Cristina Villarreal", "Sample websites for a bakery, a real estate agency and a photography studio, plus the tools web developer Cristina Villarreal has built."] },
-    negocios: { es: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."],
-                en: ["Webs para negocios de Valencia · Cristina Villarreal", "¿Tu negocio de Valencia no tiene web o la tiene anticuada? Hago webs sencillas a medida, con formulario de contacto y adaptadas al móvil. Presupuesto cerrado antes de empezar."] },
+    negocios: { es: ["Páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."],
+                en: ["Páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."] },
     privacy: { es: ["Privacidad · Cristina Villarreal"], en: ["Privacy · Cristina Villarreal"] },
     "404": { es: ["Página no encontrada · Cristina Villarreal"], en: ["Page not found · Cristina Villarreal"] }
   };
