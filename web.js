@@ -46,7 +46,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     privacy: "Privacy and cookies", cookieSettings: "Cookie settings",
     cookieText: "I use analytics cookies (Google Analytics) to see how many people visit the site and which pages they read. They're only set if you accept.",
     themeToDark: "Switch to dark mode", themeToLight: "Switch to light mode",
-    cookieMore: "More information", cookieAccept: "Accept", cookieReject: "Reject", cookieLabel: "Cookie notice",
+    cookieMore: "More about cookies", cookieAccept: "Accept", cookieReject: "Reject", cookieLabel: "Cookie notice",
     kickerServices: "What I offer now",
     servicesLead: "Small, well-made websites, written by hand. If what you need doesn't fit any of them, email me and we'll see.",
     fiverrOff: "I'm not active on Fiverr right now. If you're interested in a service, email me.",
@@ -89,8 +89,8 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
                  en: ["Services: Figma to HTML and landing pages · Cristina Villarreal", "I turn your Figma, XD or PSD design into mobile-friendly HTML and CSS, or build you a fast landing page. Fixed price, short deadlines and revisions included."] },
     proyectos: { es: ["Proyectos y webs de ejemplo · Cristina Villarreal", "Webs de ejemplo para una pastelería, una inmobiliaria y un estudio de fotografía, y las herramientas propias que ha hecho Cristina Villarreal, desarrolladora web."],
                  en: ["Projects and sample websites · Cristina Villarreal", "Sample websites for a bakery, a real estate agency and a photography studio, plus the tools web developer Cristina Villarreal has built."] },
-    negocios: { es: ["Páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."],
-                en: ["Páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."] },
+    negocios: { es: ["Diseño de páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."],
+                en: ["Diseño de páginas web para negocios de Valencia · Cristina Villarreal", "Hago páginas web sencillas a medida para negocios de Valencia: adaptadas al móvil, rápidas y con formulario de contacto. Presupuesto cerrado antes de empezar."] },
     privacy: { es: ["Privacidad · Cristina Villarreal"], en: ["Privacy · Cristina Villarreal"] },
     "404": { es: ["Página no encontrada · Cristina Villarreal"], en: ["Page not found · Cristina Villarreal"] }
   };
@@ -423,7 +423,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   }
   const aviso = el("div", { class: "cookie-bar", role: "dialog", "aria-live": "polite", "aria-label": "Aviso de cookies", "data-i18n-aria": "cookieLabel" });
   aviso.hidden = true;
-  aviso.innerHTML = '<div class="wrap cookie-in"><p><span data-i18n="cookieText">Uso cookies de análisis (Google Analytics) para saber cuánta gente visita la web y qué páginas lee. Solo se instalan si las aceptas.</span> <a href="/privacidad.html" data-i18n="cookieMore">Más información</a></p><div class="cookie-btns"><button type="button" class="btn small ghost" data-cookie="no" data-i18n="cookieReject">Rechazar</button><button type="button" class="btn small" data-cookie="si" data-i18n="cookieAccept">Aceptar</button></div></div>';
+  aviso.innerHTML = '<div class="wrap cookie-in"><p><span data-i18n="cookieText">Uso cookies de análisis (Google Analytics) para saber cuánta gente visita la web y qué páginas lee. Solo se instalan si las aceptas.</span> <a href="/privacidad.html" data-i18n="cookieMore">Más información sobre las cookies</a></p><div class="cookie-btns"><button type="button" class="btn small ghost" data-cookie="no" data-i18n="cookieReject">Rechazar</button><button type="button" class="btn small" data-cookie="si" data-i18n="cookieAccept">Aceptar</button></div></div>';
   document.body.append(aviso);
   aviso.querySelectorAll("[data-i18n]").forEach((n) => (ES[n.dataset.i18n] ??= n.textContent.trim()));
   ES.cookieLabel ??= "Aviso de cookies";
