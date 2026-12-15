@@ -16,9 +16,11 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Qué trozos de cada página salen de la hoja (llevan <!--hoja:id--> … <!--/hoja:id--> en el HTML).
 const PAGINAS = {
-  "index.html": ["ahora-caja", "proyectos-portada", "servicios-portada", "lista-bitacora", "mail", "enlaces"],
+  "index.html": ["meta-desc", "og-desc", "intro-como", "ahora-caja", "proyectos-portada", "servicios-portada", "lista-bitacora", "mail", "enlaces"],
   "proyectos.html": ["lista-propios", "lista-conceptos"],
-  "servicios.html": ["aviso-fiverr", "sin-servicios", "servicios-lista", "mail"]
+  "servicios.html": ["aviso-fiverr", "sin-servicios", "servicios-lista", "mail"],
+  "negocios-valencia.html": ["mail"],
+  "privacidad.html": ["mail"]
 };
 
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".svg": "image/svg+xml" };

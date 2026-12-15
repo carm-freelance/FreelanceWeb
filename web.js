@@ -29,7 +29,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     introLabel: "What I do and how I work",
     introWhatT: "What I do", introWhat: "Simple websites for businesses: one clear page, mobile-friendly, with a contact form. If you already have a design, I turn it into a website.",
     introWhoT: "Who it's for", introWho: "Small businesses that don't have a website yet or have an outdated one, like a bakery or a real estate agency. If yours is in Valencia, here is <a href=\"/negocios-valencia.html\">what I do for businesses in Valencia</a>.",
-    introHowT: "How we work", introHow: "From $25 if you already have a design and from $80 if I design it. Delivered in 3 or 5 days, with 2 rounds of changes. All by email.",
+    introHowT: "How we work", howHaveDesign: "if you already have a design", howIDesign: "if I design it", howAnd: "and", howOr: "or",
+    howDays: "Delivered in {dias} days, with {rondas} rounds of changes.", howDaysOnly: "Delivered in {dias} days.",
+    howByMail: "All in writing, by email.", howByMailFiverr: "All in writing, by email or on Fiverr.", howClosed: "I'm not taking on new work right now.",
     homeProjectsLead: "Sample websites for businesses, built the way I'd build yours. My own projects are on the projects page.",
     allProjects: "See all projects →",
     homeServicesLead: "If you have a design or an idea and need it working on the web, I'll build it.",
@@ -75,11 +77,14 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   const ES_JS = {
     langBtn: "Idioma: español", themeToDark: "Cambiar a modo oscuro", themeToLight: "Cambiar a modo claro", copied: "Correo copiado.", copyFallback: "Selecciona el correo y cópialo con Ctrl+C.",
     includes: "Incluye", orderFiverr: "Encargar en Fiverr", orderMail: "Pedírmelo por correo", orderMailShort: "Encargar por correo",
-    seeProject: "Ver proyecto", fiverrPaused: "Fiverr (ahora no estoy activa)"
+    seeProject: "Ver proyecto", fiverrPaused: "Fiverr (ahora no estoy activa)",
+    howHaveDesign: "si ya tienes diseño", howIDesign: "si lo hago yo", howAnd: "y", howOr: "o",
+    howDays: "Entrega en {dias} días, con {rondas} rondas de cambios.", howDaysOnly: "Entrega en {dias} días.",
+    howByMail: "Todo por escrito, por correo.", howByMailFiverr: "Todo por escrito, por correo o por Fiverr.", howClosed: "Ahora mismo no acepto encargos nuevos."
   };
   const META = {
-    home: { es: ["De Figma a HTML y landing pages · Cristina Villarreal, Valencia", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, desde 25 €."],
-            en: ["Figma to HTML and landing pages · Cristina Villarreal", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, from $25."] },
+    home: { es: ["De Figma a HTML y landing pages · Cristina Villarreal, Valencia", "Cristina Villarreal, desarrolladora web en Valencia. Paso diseños de Figma, XD o PSD a HTML y CSS y hago landings rápidas para pequeños negocios, {precio}."],
+            en: ["Figma to HTML and landing pages · Cristina Villarreal", "Cristina Villarreal, web developer in Valencia, Spain. I turn Figma, XD or PSD designs into HTML and CSS and build fast landing pages for small businesses, {precio}."] },
     servicios: { es: ["Servicios: de Figma a HTML y landing pages · Cristina Villarreal", "Paso tu diseño de Figma, XD o PSD a HTML y CSS adaptado al móvil, o te hago una landing page rápida. Precio cerrado, plazos cortos y revisiones incluidas."],
                  en: ["Services: Figma to HTML and landing pages · Cristina Villarreal", "I turn your Figma, XD or PSD design into mobile-friendly HTML and CSS, or build you a fast landing page. Fixed price, short deadlines and revisions included."] },
     proyectos: { es: ["Proyectos y webs de ejemplo · Cristina Villarreal", "Webs de ejemplo para una pastelería, una inmobiliaria y un estudio de fotografía, y las herramientas propias que ha hecho Cristina Villarreal, desarrolladora web."],
@@ -250,6 +255,40 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   }
   const llenar = (ul, lista, fn) => { if (!ul) return; ul.replaceChildren(...lista.map(fn)); const s = ul.closest("section"); if (s) s.hidden = lista.length === 0; };
 
+  // ── Precios y plazos de la hoja, para la intro de la portada y la descripción ──
+  const numero = (txt) => { const m = /(\d+(?:[.,]\d+)?)/.exec(String(txt || "")); return m ? parseFloat(m[1].replace(",", ".")) : NaN; };
+  const minus = (txt) => txt.charAt(0).toLowerCase() + txt.slice(1);
+  const conPrecio = (lista) => visibles(lista).filter((s) => disponible(s) && s.precio && tx(s.precio));
+  // El precio más bajo tal como está en la hoja («desde 25 €» / «from $25»).
+  function precioDesde() {
+    const S = conPrecio((D || copia()).SERVICIOS);
+    if (!S.length) return lang === "en" ? "at a fixed price" : "con precio cerrado";
+    const s = S.reduce((a, b) => (numero(tx(b.precio)) < numero(tx(a.precio)) ? b : a));
+    return minus(tx(s.precio)).replace(/ €/g, "\u00a0€");
+  }
+  const juntar = (l, y) => (l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " " + y + " " + l[l.length - 1]);
+  const distintos = (l) => [...new Set(l)].sort((a, b) => a - b);
+  // «Cómo trabajamos»: precio de cada servicio, días de entrega y rondas de cambios, sacados de la hoja.
+  function textoComo() {
+    const S = conPrecio(D.SERVICIOS);
+    if (!S.length) return t("howClosed");
+    const tieneDiseno = (s) => /figma|\bxd\b|psd|tu dise|your design/i.test(tx(s.nombre) + " " + tx(s.resumen));
+    // Si dos servicios tienen la misma condición (los dos con diseño, por ejemplo), se pone su nombre para no repetir.
+    const conds = S.map(tieneDiseno);
+    const repetida = conds.length !== new Set(conds).size;
+    const partes = S.map((s, i) => {
+      const p = (i ? minus(tx(s.precio)) : tx(s.precio)).replace(/ €/g, "\u00a0€");
+      return p + " " + (repetida ? "(" + tx(s.nombre) + ")" : t(conds[i] ? "howHaveDesign" : "howIDesign"));
+    });
+    const frases = [juntar(partes, t("howAnd")) + "."];
+    const lineasInc = S.map((s) => (s.incluye || []).map(tx).join(" "));
+    const dias = distintos(lineasInc.map((l) => numero((/(\d+)\s*(d[ií]as?|days?)\b/i.exec(l) || [])[1])).filter((n) => !isNaN(n)));
+    const rondas = distintos(lineasInc.map((l) => numero((/(\d+)\s*(rondas?|rounds?|revisi)/i.exec(l) || [])[1])).filter((n) => !isNaN(n)));
+    if (dias.length) frases.push(t(rondas.length ? "howDays" : "howDaysOnly").replace("{dias}", juntar(dias, t("howOr"))).replace("{rondas}", juntar(rondas, t("howOr"))));
+    frases.push(t(fiverr().activa ? "howByMailFiverr" : "howByMail"));
+    return frases.join(" ");
+  }
+
   function pintar() {
     if (!D) return;
     const P = porFecha(visibles(D.PROYECTOS)), S = visibles(D.SERVICIOS), f = fiverr();
@@ -260,6 +299,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
       $("ahora-caja").hidden = ah.length === 0;
       llenar($("proyectos-portada"), P.slice(0, 3), tarjetaProyecto);
       llenar($("servicios-portada"), S, tarjetaServicio);
+      if ($("intro-como")) $("intro-como").textContent = textoComo();
+      const m = META.home[lang][1].replace("{precio}", precioDesde());
+      ["meta-desc", "og-desc"].forEach((id) => $(id) && $(id).setAttribute("content", m));
       const log = $("lista-bitacora");
       // Los logs se ordenan solos por fecha, del más nuevo al más antiguo.
       const logs = porFecha(visibles(D.BITACORA));
@@ -302,8 +344,9 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
     if (page !== "caso") {
       const m = (META[page] || META.home)[lang];
       document.title = m[0];
+      const desc = m[1] && m[1].replace("{precio}", precioDesde());
       const d = document.querySelector('meta[name="description"]');
-      if (d && m[1]) d.setAttribute("content", m[1]);
+      if (d && desc) d.setAttribute("content", desc);
     }
     if ($("lang-flag")) $("lang-flag").src = FLAGS[lang];
     if ($("lang-code")) $("lang-code").textContent = lang.toUpperCase();
@@ -321,7 +364,7 @@ const PESTANAS = { Proyectos: 0, Servicios: 1, Ahora: 2, "Bitácora": 3, Ajustes
   aplicarIdioma(inicial, false);
 
   // Carga: primero la hoja (con un límite de 6 s); si falla, la copia.
-  const necesitaDatos = ["home", "servicios", "proyectos"].includes(page);
+  const necesitaDatos = ["home", "servicios", "proyectos", "negocios", "privacy"].includes(page);
   if (necesitaDatos) {
     const limite = new Promise((_, no) => setTimeout(() => no(new Error("tiempo")), 6000));
     Promise.race([leerHoja(), limite])
